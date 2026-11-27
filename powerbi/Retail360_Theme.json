@@ -1,0 +1,27 @@
+{
+  "name": "Retail360 Executive Theme",
+  "dataColors": ["#123C8C","#2563EB","#00A6A6","#27AE60","#F59E0B","#E74C3C","#6366F1","#0EA5E9"],
+  "background": "#F4F7FC",
+  "foreground": "#1E293B",
+  "tableAccent": "#123C8C",
+  "textClasses": {
+    "title": { "fontFace": "Aptos", "fontSize": 13, "color": "#0F172A" },
+    "header": { "fontFace": "Aptos", "fontSize": 11, "color": "#1E293B" },
+    "callout": { "fontFace": "Aptos", "fontSize": 24, "color": "#123C8C" },
+    "label": { "fontFace": "Aptos", "fontSize": 10, "color": "#475569" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }],
+        "dropShadow": [{ "show": true, "color": { "solid": { "color": "#CBD5E1" } }, "preset": "Custom", "shadowBlur": 6, "shadowDistance": 2 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F4F7FC" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

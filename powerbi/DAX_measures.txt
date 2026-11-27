@@ -1,0 +1,54 @@
+// ============================================================================
+// 1. CALCULATED DATE TABLE (Modeling -> New Table)
+// ============================================================================
+DateTable = 
+ADDCOLUMNS(
+    CALENDAR(MIN(orders_demo[order_date]), MAX(orders_demo[order_date])),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMM YYYY"),
+    "Year-Month", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q")
+)
+
+// ============================================================================
+// 2. CORE EXECUTIVE KPIs (Create in _Measures table)
+// ============================================================================
+Total Revenue = CALCULATE(SUM(orders_demo[revenue]), orders_demo[order_status] = "Delivered")
+Total Profit = CALCULATE(SUM(orders_demo[profit]), orders_demo[order_status] = "Delivered")
+Total Orders = CALCULATE(DISTINCTCOUNT(orders_demo[order_id]), orders_demo[order_status] = "Delivered")
+All Orders Count = DISTINCTCOUNT(orders_demo[order_id])
+Total Customers = CALCULATE(DISTINCTCOUNT(orders_demo[customer_id]), orders_demo[order_status] = "Delivered")
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+Average Order Value = DIVIDE([Total Revenue], [Total Orders], 0)
+Total Units Sold = CALCULATE(SUM(orders_demo[quantity]), orders_demo[order_status] = "Delivered")
+
+// ============================================================================
+// 3. ORDER OUTCOME & RISK METRICS
+// ============================================================================
+Cancelled Orders = CALCULATE(DISTINCTCOUNT(orders_demo[order_id]), orders_demo[order_status] = "Cancelled")
+Returned Orders = CALCULATE(DISTINCTCOUNT(orders_demo[order_id]), orders_demo[order_status] = "Returned")
+Cancellation Rate % = DIVIDE([Cancelled Orders], [All Orders Count], 0)
+Return Rate % = DIVIDE([Returned Orders], [All Orders Count], 0)
+
+// ============================================================================
+// 4. TIME INTELLIGENCE & GROWTH
+// ============================================================================
+Revenue Previous Month = CALCULATE([Total Revenue], DATEADD(DateTable[Date], -1, MONTH))
+Revenue MoM % = DIVIDE([Total Revenue] - [Revenue Previous Month], [Revenue Previous Month], 0)
+Cumulative Revenue = CALCULATE([Total Revenue], FILTER(ALLSELECTED(DateTable[Date]), DateTable[Date] <= MAX(DateTable[Date])))
+
+// ============================================================================
+// 5. CUSTOMER INTELLIGENCE METRICS
+// ============================================================================
+Repeat Customers = 
+CALCULATE(
+    COUNTROWS(
+        FILTER(
+            VALUES(orders_demo[customer_id]),
+            CALCULATE(DISTINCTCOUNT(orders_demo[order_id]), orders_demo[order_status] = "Delivered") > 1
+        )
+    )
+)
+Repeat Customer Rate % = DIVIDE([Repeat Customers], [Total Customers], 0)
+Average Customer Spending = DIVIDE([Total Revenue], [Total Customers], 0)

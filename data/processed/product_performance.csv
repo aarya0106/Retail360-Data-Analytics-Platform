@@ -1,0 +1,11 @@
+product,category,revenue,profit,orders,units,avg_discount_pct,profit_margin_pct
+Smart Watch,Electronics,30262.38,7565.62,156,263,4.55,25.0
+Fitness Tracker,Sports,23443.2,6329.64,144,248,5.56,27.0
+Air Fryer,Home,20757.59,4981.82,139,240,4.86,24.0
+Wireless Headphones,Electronics,16988.29,4756.72,148,260,5.34,28.0
+Running Shoes,Fashion,16302.0,5216.63,141,226,5.96,32.0
+Coffee Maker,Home,11690.69,3507.25,133,227,5.34,30.0
+Backpack,Fashion,7517.18,2631.02,115,189,4.78,35.0
+Skincare Set,Beauty,7493.33,2847.47,127,220,5.71,38.0
+Yoga Mat,Sports,6808.71,2723.5,139,243,4.75,40.0
+Business Analytics Book,Books,6436.55,2703.36,130,212,4.81,42.0

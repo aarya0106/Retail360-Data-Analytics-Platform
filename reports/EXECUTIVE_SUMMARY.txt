@@ -1,0 +1,14 @@
+RETAIL360 — DEMONSTRATION RESULTS (SYNTHETIC DATA)
+
+{
+  "delivered_orders": 1372.0,
+  "customers": 738.0,
+  "revenue": 147699.92,
+  "profit": 43263.03,
+  "profit_margin_pct": 29.29,
+  "average_order_value": 107.65,
+  "cancellation_rate_pct": 5.27,
+  "return_rate_pct": 3.27
+}
+
+These are outputs from generated synthetic data and are not actual company results.

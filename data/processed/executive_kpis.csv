@@ -1,0 +1,2 @@
+total_orders,delivered_orders,customers,repeat_customers,repeat_rate_pct,revenue,profit,profit_margin_pct,average_order_value,cancellation_rate_pct,return_rate_pct
+1500,1372,738,410,55.56,147699.92,43263.03,29.29,107.65,5.27,3.27
