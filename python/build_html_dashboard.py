@@ -11,9 +11,15 @@ def build_html():
     rfm = pd.read_csv(PROC_DIR / "customer_rfm.csv")
 
     records_json = orders[
-        ["order_id", "order_date", "order_month", "customer_id", "product", "category", "region", "sales_channel", "order_status", "quantity", "revenue", "profit"]
+        [
+            "order_id", "order_date", "order_month", "customer_id",
+            "product", "category", "region", "sales_channel",
+            "order_status", "quantity", "revenue", "profit"
+        ]
     ].to_json(orient="records")
-    rfm_json = rfm[["customer_id", "segment", "recency_days", "frequency", "monetary"]].to_json(orient="records")
+    rfm_json = rfm[
+        ["customer_id", "segment", "recency_days", "frequency", "monetary"]
+    ].to_json(orient="records")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -24,32 +30,156 @@ def build_html():
   <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
   <style>
     :root {{
-      --navy: #123C8C; --blue: #2563EB; --bg: #F4F7FC; --card: #FFFFFF;
-      --teal: #00A6A6; --green: #27AE60; --red: #E74C3C; --text: #0F172A; --muted: #64748B;
+      --navy: #123C8C;
+      --blue: #2563EB;
+      --bg: #F4F7FC;
+      --card: #FFFFFF;
+      --teal: #00A6A6;
+      --green: #27AE60;
+      --red: #E74C3C;
+      --text: #0F172A;
+      --muted: #64748B;
     }}
-    * {{ box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }}
-    body {{ margin: 0; background: var(--bg); color: var(--text); }}
-    header {{ background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }}
-    header h1 {{ margin: 0; font-size: 1.55rem; }}
-    header p {{ margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }}
-    .badge {{ background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; }}
-    .container {{ max-width: 1400px; margin: 20px auto; padding: 0 24px 40px; }}
-    .filters {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); margin-bottom: 20px; }}
-    .filters label {{ display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }}
-    .filters select {{ width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.92rem; }}
-    .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }}
-    .kpi-card {{ background: var(--card); padding: 18px; border-radius: 12px; border-left: 4px solid var(--navy); box-shadow: 0 2px 8px rgba(15,23,42,0.06); }}
-    .kpi-card.teal {{ border-left-color: var(--teal); }}
-    .kpi-card.green {{ border-left-color: var(--green); }}
-    .kpi-card.red {{ border-left-color: var(--red); }}
-    .kpi-title {{ font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }}
-    .kpi-value {{ font-size: 1.65rem; font-weight: 700; color: var(--navy); margin-top: 6px; }}
-    .grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; margin-bottom: 18px; }}
-    .chart-card {{ background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }}
-    th {{ background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; }}
-    td {{ padding: 9px 12px; border-bottom: 1px solid #E2E8F0; }}
-    tr:hover td {{ background: #F8FAFC; }}
+    * {{
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }}
+    body {{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }}
+    header {{
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }}
+    header h1 {{
+      margin: 0;
+      font-size: 1.55rem;
+    }}
+    header p {{
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }}
+    .badge {{
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }}
+    .container {{
+      max-width: 1440px;
+      margin: 20px auto;
+      padding: 0 24px 40px;
+    }}
+    .filters {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }}
+    .filters label {{
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }}
+    .filters select {{
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+    }}
+    .kpis {{
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }}
+    @media (max-width: 1200px) {{
+      .kpis {{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }}
+    }}
+    @media (max-width: 640px) {{
+      .kpis {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
+    }}
+    .kpi-card {{
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      min-width: 0;
+    }}
+    .kpi-title {{
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }}
+    .kpi-value {{
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 6px;
+      white-space: nowrap;
+    }}
+    .grid-2 {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }}
+    @media (max-width: 600px) {{
+      .grid-2 {{
+        grid-template-columns: 1fr;
+      }}
+    }}
+    .chart-card {{
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      min-width: 0;
+    }}
+    table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }}
+    th {{
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+    }}
+    td {{
+      padding: 9px 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }}
+    tr:hover td {{
+      background: #F8FAFC;
+    }}
   </style>
 </head>
 <body>
@@ -98,7 +228,9 @@ def build_html():
       const sel = document.getElementById(id);
       [...new Set(values)].sort().forEach(v => {{
         const opt = document.createElement('option');
-        opt.value = v; opt.textContent = v; sel.appendChild(opt);
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
       }});
     }};
     populateSelect('fRegion', ORDERS.map(d => d.region));
@@ -129,12 +261,12 @@ def build_html():
 
       document.getElementById('kpiRow').innerHTML = `
         <div class="kpi-card"><div class="kpi-title">Delivered Revenue</div><div class="kpi-value">$${{rev.toLocaleString('en-US', {{minimumFractionDigits:2, maximumFractionDigits:2}})}}</div></div>
-        <div class="kpi-card teal"><div class="kpi-title">Delivered Profit</div><div class="kpi-value">$${{prof.toLocaleString('en-US', {{minimumFractionDigits:2, maximumFractionDigits:2}})}}</div></div>
+        <div class="kpi-card"><div class="kpi-title">Delivered Profit</div><div class="kpi-value">$${{prof.toLocaleString('en-US', {{minimumFractionDigits:2, maximumFractionDigits:2}})}}</div></div>
         <div class="kpi-card"><div class="kpi-title">Delivered Orders</div><div class="kpi-value">${{ordCount.toLocaleString()}}</div></div>
         <div class="kpi-card"><div class="kpi-title">Active Customers</div><div class="kpi-value">${{custCount.toLocaleString()}}</div></div>
-        <div class="kpi-card green"><div class="kpi-title">Profit Margin</div><div class="kpi-value">${{margin.toFixed(2)}}%</div></div>
+        <div class="kpi-card"><div class="kpi-title">Profit Margin</div><div class="kpi-value">${{margin.toFixed(2)}}%</div></div>
         <div class="kpi-card"><div class="kpi-title">Avg Order Value</div><div class="kpi-value">$${{aov.toFixed(2)}}</div></div>
-        <div class="kpi-card red"><div class="kpi-title">Cancellation Rate</div><div class="kpi-value">${{cancelRate.toFixed(2)}}%</div></div>
+        <div class="kpi-card"><div class="kpi-title">Cancellation Rate</div><div class="kpi-value">${{cancelRate.toFixed(2)}}%</div></div>
       `;
 
       const mMap = {{}};
@@ -176,7 +308,11 @@ def build_html():
       const sMap = {{}};
       RFM.forEach(c => {{ sMap[c.segment] = (sMap[c.segment] || 0) + 1; }});
       Plotly.newPlot('chartRFM', [{{
-        labels: Object.keys(sMap), values: Object.values(sMap), type: 'pie', hole: 0.45,
+        labels: Object.keys(sMap),
+        values: Object.values(sMap),
+        type: 'pie',
+        hole: 0.45,
+        textinfo: 'percent',
         marker: {{colors: ['#123C8C', '#2563EB', '#00A6A6', '#F59E0B', '#E74C3C']}}
       }}], {{title: 'Customer RFM Segmentation (All Active Customers)', margin: {{t:45, l:20, r:20, b:20}}}});
 
@@ -191,8 +327,13 @@ def build_html():
       const topProds = Object.entries(pMap).sort((a,b) => b[1].rev - a[1].rev);
       document.getElementById('productTable').innerHTML = topProds.map(([name, m]) => `
         <tr>
-          <td><strong>${{name}}</strong></td><td>${{m.cat}}</td><td>${{m.ord}}</td><td>${{m.units}}</td>
-          <td>$${{m.rev.toFixed(2)}}</td><td>$${{m.prof.toFixed(2)}}</td><td>${{(m.prof/m.rev*100).toFixed(2)}}%</td>
+          <td><strong>${{name}}</strong></td>
+          <td>${{m.cat}}</td>
+          <td>${{m.ord}}</td>
+          <td>${{m.units}}</td>
+          <td>$${{m.rev.toFixed(2)}}</td>
+          <td>$${{m.prof.toFixed(2)}}</td>
+          <td>${{(m.prof/m.rev*100).toFixed(2)}}%</td>
         </tr>
       `).join('');
     }}
